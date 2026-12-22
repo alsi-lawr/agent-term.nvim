@@ -121,6 +121,24 @@ describe("Given multi-agent configuration", function()
 		assert.are.same({ "agy", "claude", "codex" }, config.agent_names())
 	end)
 
+	it("When Rovo is selected Then it uses paste context without automatic resume", function()
+		local config = require("agent_term.setup.runtime_config")
+		local opts = config.setup({
+			agents = {
+				"rovo",
+				picker = { preset = "rovo", auto_resume = "picker" },
+				last = { preset = "rovo", auto_resume = "last", cmd = { "custom-rovo" } },
+			},
+		})
+
+		assert.are.equal("rovo", opts.agents.rovo.preset)
+		assert.are.same({ "rovo" }, opts.agents.rovo.cmd)
+		assert.is_false(opts.agents.rovo.context.hook.enabled)
+		assert.are.same({ "custom-rovo" }, opts.agents.last.cmd)
+		assert.is_nil(config.auto_resume_command("picker"))
+		assert.is_nil(config.auto_resume_command("last"))
+	end)
+
 	it("When preset list entries duplicate named agents Then explicit named config wins", function()
 		local config = require("agent_term.setup.runtime_config")
 		local opts = config.setup({

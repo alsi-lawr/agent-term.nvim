@@ -32,6 +32,10 @@ M.agent_presets = {
 		preset = "opencode",
 		cmd = { "opencode" },
 	},
+	rovo = {
+		preset = "rovo",
+		cmd = { "rovo" },
+	},
 }
 
 local auto_resume_args = {

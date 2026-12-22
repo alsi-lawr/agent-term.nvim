@@ -106,7 +106,7 @@ host remains unchanged.
 
 Agent keys:
 
-  `preset`       "codex" | "agy" | "claude" | "aider" | "copilot" | "opencode"
+  `preset`       "codex" | "agy" | "claude" | "aider" | "copilot" | "opencode" | "rovo"
   `cmd`          Command list, for example `{ "codex" }`
   `auto_resume`  false | nil | "picker" | "last"
   `context`      Per-agent context and hook behavior

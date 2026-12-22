@@ -23,6 +23,7 @@ M.agent = {
 	AIDER = "aider",
 	COPILOT = "copilot",
 	OPENCODE = "opencode",
+	ROVO = "rovo",
 }
 
 return M

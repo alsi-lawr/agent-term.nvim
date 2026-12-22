@@ -38,11 +38,16 @@ persistent terminal session. Normal switching does not kill existing sessions; `
 | `aider` | `{ "aider" }` | paste | unavailable | `{ "aider", "--restore-chat-history" }` |
 | `copilot` | `{ "copilot" }` | paste | `{ "copilot", "--resume" }` | `{ "copilot", "--continue" }` |
 | `opencode` | `{ "opencode" }` | paste | unavailable | `{ "opencode", "--continue" }` |
+| `rovo` | `{ "rovo" }` | paste | unavailable | unavailable |
 
 `agents.<name>.auto_resume` accepts `"picker"`, `"last"`, `false`, or `nil` and defaults to unset.
 When a mode is configured for a preset, new terminal sessions start with the matching command shown
 above. Existing running sessions are reused unchanged. If `agents.<name>.cmd` is overridden, the
 preset's auto-resume arguments are appended to that command.
+
+Install [Rovo CLI](https://community.atlassian.com/forums/discussion/3315222/introducing-rovo-cli-beta)
+and sign in before using the `rovo` preset. It starts `rovo` without restore flags. Use
+`/sessions` in Rovo to choose a saved session.
 
 Plain custom commands do not inherit preset auto-resume behavior. For example, `custom = { cmd = {
 "my-agent" } }` starts normally and uses paste-based context unless you configure hook behavior for
@@ -68,7 +73,7 @@ ensures the agent always sees what is most relevant to your current cursor posit
 state.
 
 Codex, Claude, and agy can use automatic hook updates after you install native hooks.
-Aider, Copilot, and Opencode use paste mode unless a verified native context-injection
+Aider, Copilot, Opencode, and Rovo use paste mode unless a verified native context-injection
 hook installer is added.
 
 ## Native Hook Installation

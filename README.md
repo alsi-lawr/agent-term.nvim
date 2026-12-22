@@ -42,7 +42,7 @@
     <td><strong>Lightweight context</strong><br />Send buffer, selection, and diagnostics metadata without dumping full contents.</td>
   </tr>
   <tr>
-    <td><strong>Agent presets</strong><br />Start quickly with Codex, agy, Claude, Aider, Copilot, or Opencode.</td>
+    <td><strong>Agent presets</strong><br />Start quickly with Codex, agy, Claude, Aider, Copilot, Opencode, or Rovo.</td>
     <td><strong>Custom agents</strong><br />Run any compatible interactive terminal command.</td>
     <td><strong>Automatic resume</strong><br />Optionally start supported presets through a picker or last-session command.</td>
   </tr>
@@ -238,6 +238,7 @@ caveats are documented in [docs/agents.md](docs/agents.md).
 | `aider` | `aider` | paste | unavailable | `aider --restore-chat-history` |
 | `copilot` | `copilot` | paste | `copilot --resume` | `copilot --continue` |
 | `opencode` | `opencode` | paste | unavailable | `opencode --continue` |
+| `rovo` | `rovo` | paste | unavailable | unavailable |
 
 `agents.<name>.auto_resume` accepts `"picker"`, `"last"`, `false`, or `nil`. The default is unset.
 When a preset command is overridden, the selected auto-resume arguments are appended to
@@ -324,7 +325,7 @@ Optional hook integration writes the latest context payload to `agents.<name>.co
 `:AgentTermInstallHooks` to install supported native hooks for the active agent.
 
 Hook installation is explicit. Normal setup does not modify project or user agent config files.
-Codex, Claude, and agy support native hook installation. Aider, Copilot, and Opencode stay
+Codex, Claude, and agy support native hook installation. Aider, Copilot, Opencode, and Rovo stay
 paste-only unless you explicitly configure a verified native hook integration.
 
 If the active agent is not running, context commands open the configured `agents.<name>.context.target_view`. The default
