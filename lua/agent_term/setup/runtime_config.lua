@@ -26,6 +26,7 @@ local M = {}
 ---| "aider"
 ---| "copilot"
 ---| "opencode"
+---| "rovo"
 
 ---@class agent_term.UserAgents
 ---@field [string] agent_term.UserAgentConfig|agent_term.SupportedAgent
